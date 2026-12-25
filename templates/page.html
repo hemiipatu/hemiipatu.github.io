@@ -1,0 +1,10 @@
+{% extends "section.html" %}
+{% from "release.html" import downloads %}
+{% block page %}
+<div class="wrap doc">
+<main>{% if current == "install" %}{{ downloads(section.release) }}{% endif %}{{ body|safe }}</main>
+{% if toc|length > 1 %}
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul>{% for id, text in toc %}<li><a href="#{{ id }}">{{ text|safe }}</a></li>{% endfor %}</ul></nav>
+{% endif %}
+</div>
+{% endblock %}

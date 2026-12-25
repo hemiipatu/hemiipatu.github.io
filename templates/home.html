@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "keyboard.html" import keyboard %}
+{% block title %}{{ site.owner }}: {{ heading }}{% endblock %}
+{% block field %} full{% endblock %}
+{% block top %}
+<div id="content" class="wrap front">
+<section class="intro" aria-labelledby="title"><h1 id="title">{{ heading }}</h1><p>{{ site.intro }}<span class="pointer"> Point at one and the keyboard spells it.</span></p></section>
+<nav class="projects" id="projects" aria-label="Projects">
+{% for group in site.groups %}
+<section class="group"><h2>{{ group.name }}</h2>
+{% for project in group.projects %}
+<a class="project" href="{{ project.section ~ '/index.html' if project.section is defined else 'https://github.com/' ~ site.owner ~ '/' ~ project.repo }}" data-word="{{ project.repo }}" data-colour="{{ project.colour }}">{{ project.repo }}</a>
+{% endfor %}
+</section>
+{% endfor %}
+</nav>
+{{ keyboard("spell", "A drawing of a laptop keyboard with some letters lit", "img") }}
+</div>
+{% endblock %}
+{% block body %}
+<main class="wrap">
+{% for group in site.groups %}
+{% for project in group.projects if project.section is defined %}
+{% set section = site.sections[project.section] %}
+{% set overview = section.built[0] %}
+<article class="show" style="--bar:{{ project.colour }}">
+<a class="half" style="--shot:shot-{{ project.section }}" href="{{ project.section }}/index.html">{{ shot(overview.first, "(max-width: 900px) 100vw, 41rem", project.section ~ "/")|safe }}</a>
+<div><h2>{{ project.repo }}</h2><p>{{ project.text }}</p>
+<p class="actions"><a class="btn" href="{{ project.section }}/index.html" aria-label="Read the guide to {{ project.repo }}">Read the guide</a><a href="{{ section.github }}" aria-label="Source code of {{ project.repo }}">Source code</a></p>
+<small>{% if section.release %}Version {{ section.release.version }}, {{ section.release.date }}. {% else %}Not released yet. {% endif %}Free, under {{ section.licence }}.</small></div>
+</article>
+{% endfor %}
+{% endfor %}
+<section class="more"><h2>Also on GitHub</h2>
+<div class="three">
+{% for group in site.groups %}
+{% for project in group.projects if project.section is not defined %}
+<div><h3><a href="https://github.com/{{ site.owner }}/{{ project.repo }}">{{ project.repo }}</a></h3><p>{{ project.text }}</p></div>
+{% endfor %}
+{% endfor %}
+</div></section>
+{% if donate %}
+<section class="more support" id="support"><h2>Support my work</h2>
+<p>Everything here is free, and stays free. If something saved you time, you can say thanks with a donation.</p>
+<p class="actions">{% for name, url in donate %}<a class="btn{% if not loop.first %} second{% endif %}" href="{{ url }}" rel="noopener">Donate with {{ name }}</a>{% endfor %}</p>
+<small>Opens {{ donate|map("first")|join(" or ") }}. This site never sees your payment details.</small></section>
+{% endif %}
+</main>
+{% endblock %}

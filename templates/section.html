@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} - {{ section.repo }}{% endblock %}
+{% block preview %}preview-{{ section_name }}{% endblock %}
+{% block top %}
+<nav class="wrap" aria-label="{{ section.repo }}"><b class="name">{{ section.repo }}</b><div class="sub">
+{% for page in section.pages %}
+<a href="{{ page.slug }}.html"{% if page.slug == current %} aria-current="page"{% endif %}>{{ page.menu }}{% if page.slug == current %}<i class="mark"></i>{% endif %}</a>
+{% endfor %}
+</div></nav>
+{% block heading %}<section class="wrap" id="content" aria-labelledby="title"><h1 id="title">{{ heading }}</h1></section>{% endblock %}
+{% endblock %}
+{% block body %}
+{% block page %}{% endblock %}
+{% if following %}
+<nav class="wrap next" aria-label="Next page"><a href="{{ following.slug }}.html"><span>Next</span><b>{{ following.menu }}</b></a></nav>
+{% endif %}
+{% endblock %}
+{% block footer %}<span>{{ section.repo }} is under {{ section.licence }}.</span><a href="{{ section.github }}">Source code</a><a href="{{ section.github }}/issues">Report a problem</a><a href="{{ section.github }}/blob/{{ section.branch }}/SECURITY.md">Report a vulnerability privately</a>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "keyboard.html" import keyboard %}
+{% block field %} over{% endblock %}
+{% block top %}
+<main id="content" class="wrap lead"><h1>Page not found</h1><p>The address may be wrong, or the page may have moved. <a href="/#projects">See all projects</a></p>
+{{ keyboard("lost", "A drawing of a laptop keyboard with 4, 0 and 4 lit", "img") }}
+</main>
+{% endblock %}

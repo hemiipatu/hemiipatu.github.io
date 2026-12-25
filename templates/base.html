@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark"{% if section is defined %} style="--bar:{{ section.colour }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1724">
+<script>/* before anything is drawn, so the page never flashes */(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"})();
+/* a browser may skip the animation between two pages, which is not an error */
+for(const event of["pageswap","pagereveal"])addEventListener(event,({viewTransition:move})=>{move?.ready.catch(()=>{});move?.finished.catch(()=>{})})</script>
+<title>{% block title %}{{ heading }}{% endblock %}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ address }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ heading }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:image" content="{{ site.url }}assets/{% block preview %}preview{% endblock %}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ up }}assets/icon.png" sizes="64x64">
+<link rel="icon" href="{{ up }}assets/brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ up }}assets/brand/avatar-dark.png">
+<link rel="preload" href="{{ up }}assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ up }}assets/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ up }}{{ asset("site.css") }}">
+<script src="{{ up }}{{ asset("site.js") }}" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+{% block data %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="torch" aria-hidden="true"><i></i></div>
+<div class="field{% block field %}{% endblock %}">
+<header class="wrap top"><a class="home" href="{{ up }}index.html">{{ logo|safe }}</a><button type="button" class="find" aria-keyshortcuts="Control+K /" hidden>Search <kbd>Ctrl K</kbd></button><a class="all" href="{{ up }}index.html#projects">Projects</a><a href="https://github.com/{{ site.owner }}">GitHub</a></header>
+{% block top %}{% endblock %}
+</div>
+{% block body %}{% endblock %}
+<footer class="wrap">{% block footer %}<span>Every project’s source is on GitHub, with its licence.</span><a href="https://github.com/{{ site.owner }}">github.com/{{ site.owner }}</a>{% endblock %}{% if donate %}<a href="{{ up }}index.html#support">Support my work</a>{% endif %}<span class="theme" role="group" aria-label="Colours" hidden>{% for id, name in [("dark", "Dark"), ("light", "Light"), ("auto", "Match system")] %}<button type="button" data-theme-pick="{{ id }}" aria-pressed="false">{{ name }}</button>{% endfor %}</span><button type="button" class="still" hidden>Pause the background</button></footer>
+</body>
+</html>

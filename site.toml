@@ -1,0 +1,329 @@
+# What the site shows. Page text is not here: it is read from each project's own repository.
+
+title = "Tools for Windows, Steam and home networks"
+intro = "Open-source projects by hemiipatu."
+url = "https://hemiipatu.github.io/"
+owner = "hemiipatu"
+
+# Donation links, such as "https://paypal.me/name" and "https://revolut.me/name". The site mentions
+# donations only when at least one is filled in.
+[donate]
+paypal = "https://paypal.me/hemiipatu"
+revolut = ""
+
+# Friendlier names for headings the installation guides share.
+[rename]
+"Requirements" = "Before you start"
+"Prerequisites Checklist" = "What you need"
+"What Gets Installed" = "What it changes"
+"Installation" = "Install"
+"Verification Steps" = "Check it works"
+"Updating" = "Update"
+"Uninstallation" = "Remove"
+"Security Notes" = "Security"
+"Get the Plugin Package" = "Get the plugin package"
+"Extract the Plugin" = "Extract the plugin"
+"Extract the Folder" = "Extract the folder"
+"Run the Picker" = "Run the picker"
+"Choose a Game" = "Choose a game"
+"Plugin Loaded" = "Plugin loaded"
+"Menu Entry and Page" = "Menu entry and page"
+"Live Test" = "Live test"
+"Plugin Updates" = "Plugin updates"
+"It Finds Offers" = "It finds offers"
+"It Loads" = "It loads"
+"Rules Are Saved" = "Rules are saved"
+"Settings Are Saved" = "Settings are saved"
+"A Game Window Opens" = "A game window opens"
+"Extract It" = "Extract it"
+"Every Game at a Glance" = "Every game at a glance"
+"Achievements and Stats" = "Achievements and stats"
+"Achievements and Statistics" = "Achievements and statistics"
+"Unlocks on a Schedule" = "Unlocks on a schedule"
+"Your Library" = "Your library"
+"Light and Dark" = "Light and dark"
+"Schedule Wait Adjustment" = "Schedule wait adjustment"
+"Update Check" = "Update check"
+"Clearing Downloads" = "Clearing downloads"
+"ASF Updates" = "ASF updates"
+"The Picker Lists Your Games" = "The picker lists your games"
+"Choose Whether to Claim at Once" = "Choose whether to claim at once"
+
+[[groups]]
+name = "Keyboard lighting"
+
+[[groups.projects]]
+repo = "LegionDynamicLighting"
+colour = "#FF3C00"
+text = "Lets Windows control the per-key lights on Lenovo Legion laptops, with a different layout for each game."
+section = "legion"
+
+[[groups]]
+name = "Steam"
+
+[[groups.projects]]
+repo = "ASF-SAM"
+colour = "#00AAFF"
+text = "Lock, unlock and schedule achievements for your ArchiSteamFarm bots, from a page inside ASF."
+section = "asf-sam"
+
+[[groups.projects]]
+repo = "ASF-Freebies"
+colour = "#FFAA00"
+text = "Finds free-to-keep Steam games and DLC and claims them for your ArchiSteamFarm bots."
+section = "asf-freebies"
+
+[[groups.projects]]
+repo = "SteamAchievementManager"
+colour = "#B700D6"
+text = "A portable Windows app for managing Steam achievements and statistics."
+section = "sam"
+
+[[groups]]
+name = "Games and video"
+
+[[groups.projects]]
+repo = "MinecraftPortable"
+colour = "#3DDC55"
+text = "Runs Minecraft without installing it, with all its data in one folder."
+
+[[groups.projects]]
+repo = "StremioWebOpenVLC"
+colour = "#FF5000"
+text = "Opens streaming links from Stremio’s website in VLC on Windows."
+
+[[groups]]
+name = "Home network"
+
+[[groups.projects]]
+repo = "PiHoleBlocklists"
+colour = "#FF0033"
+text = "Blocklists for Pi-hole that stop ads and tracking."
+
+# A section is a project with its own pages. "source" is a Markdown file in the project's repository.
+# "sections" picks headings from that file, in this order; without it the whole file is used, except for
+# the headings in "skip". "skip_pictures" leaves out pictures, such as ones that show dark mode: every
+# picture already follows the page's colours. "parts" puts several files on one page. "rename" gives a heading another name
+# on the site, and "fold" turns the headings into answers that open.
+# "download_name" is a pattern for the release files to offer, and "download_label" is their button, with
+# {} for the part of the name in brackets. Without them, every zip in the latest release is offered.
+[sections.legion]
+repo = "LegionDynamicLighting"
+branch = "master"
+system = "Windows"
+licence = "the GNU General Public License v3.0"
+
+[[sections.legion.pages]]
+slug = "index"
+menu = "Overview"
+source = "docs/site/overview.md"
+
+[[sections.legion.pages]]
+slug = "install"
+menu = "Install"
+source = "docs/INSTALLATION_GUIDE.md"
+title = "Install the driver"
+description = "Install, check, update and remove LegionDynamicLighting."
+sections = ["Requirements", "Installation", "Verification Steps", "Updating", "Uninstallation", "Security Notes"]
+
+[sections.legion.pages.rename]
+"Hand the keyboard over" = "Stop other lighting software"
+
+[[sections.legion.pages]]
+slug = "profiles"
+menu = "Game layouts"
+source = "docs/site/profiles.md"
+
+[[sections.legion.pages]]
+slug = "keyboards"
+menu = "Supported keyboards"
+source = "docs/site/keyboards.md"
+
+[[sections.legion.pages]]
+slug = "troubleshooting"
+menu = "Troubleshooting"
+source = "docs/INSTALLATION_GUIDE.md"
+title = "Troubleshooting"
+description = "Fix common problems with LegionDynamicLighting."
+sections = ["Troubleshooting"]
+
+[sections.asf-sam]
+repo = "ASF-SAM"
+branch = "master"
+download_name = '-ASF-([\d.]+)\.zip$'
+download_label = "Download for ASF {}"
+licence = "the zlib License"
+
+[[sections.asf-sam.pages]]
+slug = "index"
+menu = "Overview"
+source = "docs/site/overview.md"
+
+[[sections.asf-sam.pages]]
+slug = "install"
+menu = "Install"
+title = "Install ASF-SAM"
+description = "Install, check, update and remove the ASF-SAM plugin."
+parts = [
+    { source = "README.md", sections = ["Which version do I need?"], alone = false },
+    { source = "docs/INSTALLATION_GUIDE.md", sections = ["Requirements", "Installation", "Verification Steps", "Updating", "Uninstallation", "Security Notes"] },
+]
+
+[[sections.asf-sam.pages]]
+slug = "using"
+menu = "Using it"
+source = "README.md"
+title = "Using ASF-SAM"
+description = "Find games, change achievements and statistics, and use the keyboard and commands."
+sections = ["Usage"]
+
+[[sections.asf-sam.pages]]
+slug = "schedules"
+menu = "Schedules"
+source = "README.md"
+title = "Unlock achievements on a schedule"
+description = "Unlock a game's achievements at the same pace as another player."
+sections = ["Scheduling Achievements"]
+
+[[sections.asf-sam.pages]]
+slug = "gallery"
+menu = "Gallery"
+source = "docs/GALLERY.md"
+title = "Gallery"
+description = "Screenshots of every part of ASF-SAM."
+skip = ["Table of Contents"]
+skip_pictures = ["dark-games", "dark-game", "theme-orange-dark"]
+
+[[sections.asf-sam.pages]]
+slug = "troubleshooting"
+menu = "Troubleshooting"
+source = "README.md"
+title = "Troubleshooting"
+description = "Fix common problems with ASF-SAM."
+sections = ["Troubleshooting"]
+fold = true
+
+[sections.asf-freebies]
+repo = "ASF-Freebies"
+branch = "master"
+download_name = '-ASF-([\d.]+)\.zip$'
+download_label = "Download for ASF {}"
+licence = "the GNU General Public License v3.0"
+
+[[sections.asf-freebies.pages]]
+slug = "index"
+menu = "Overview"
+source = "docs/site/overview.md"
+
+[[sections.asf-freebies.pages]]
+slug = "install"
+menu = "Install"
+title = "Install ASF-Freebies"
+description = "Install, check, update and remove the ASF-Freebies plugin."
+parts = [
+    { source = "README.md", sections = ["Which version do I need?"], alone = false },
+    { source = "docs/INSTALLATION_GUIDE.md", sections = ["Requirements", "Installation", "Verification Steps", "Updating", "Uninstallation", "Security Notes"] },
+]
+
+[[sections.asf-freebies.pages]]
+slug = "using"
+menu = "Using it"
+source = "README.md"
+title = "Using ASF-Freebies"
+description = "See what is free, claim it, and use the commands."
+sections = ["Usage", "Commands"]
+
+[sections.asf-freebies.pages.rename]
+"Usage" = "On the page"
+
+[[sections.asf-freebies.pages]]
+slug = "how"
+menu = "How it works"
+source = "README.md"
+title = "How offers are chosen"
+description = "Where offers come from, which ones are claimed and when, and every setting."
+sections = ["Components", "Configuration"]
+
+[sections.asf-freebies.pages.rename]
+"Components" = "From offer to library"
+"1. **Sources** - where offers come from" = "Where offers come from"
+"2. **Rules** - what each bot takes" = "What each bot takes"
+"3. **Queue** - when it is claimed" = "When it is claimed"
+"Configuration" = "Settings"
+
+[[sections.asf-freebies.pages]]
+slug = "gallery"
+menu = "Gallery"
+source = "docs/GALLERY.md"
+title = "Gallery"
+description = "Screenshots of every part of ASF-Freebies."
+skip = ["Table of Contents"]
+skip_pictures = ["dark-free-now", "dark-rules"]
+
+[[sections.asf-freebies.pages]]
+slug = "troubleshooting"
+menu = "Troubleshooting"
+title = "Troubleshooting"
+description = "Fix common problems with ASF-Freebies."
+fold = true
+parts = [
+    { source = "docs/INSTALLATION_GUIDE.md", sections = ["Troubleshooting"] },
+    { source = "README.md", sections = ["Troubleshooting"] },
+]
+
+[sections.sam]
+repo = "SteamAchievementManager"
+branch = "master"
+system = "Windows"
+licence = "the zlib License"
+
+[[sections.sam.pages]]
+slug = "index"
+menu = "Overview"
+source = "docs/site/overview.md"
+
+[[sections.sam.pages]]
+slug = "install"
+menu = "Install"
+source = "docs/INSTALLATION_GUIDE.md"
+title = "Install Steam Achievement Manager"
+description = "Install, check, update and remove Steam Achievement Manager."
+sections = ["Requirements", "Installation", "Verification Steps", "Updating", "Uninstallation", "Security Notes"]
+
+[[sections.sam.pages]]
+slug = "using"
+menu = "Using it"
+source = "README.md"
+title = "Using SAM"
+description = "Find games, change achievements and statistics, keyboard shortcuts and settings."
+sections = ["Usage", "Configuration"]
+
+[sections.sam.pages.rename]
+"Usage" = "What you can do"
+"Configuration" = "Settings"
+
+[[sections.sam.pages]]
+slug = "schedules"
+menu = "Schedules"
+source = "README.md"
+title = "Unlock achievements on a schedule"
+description = "Unlock a game's achievements at the same pace as another player."
+sections = ["Scheduling Achievements"]
+
+[[sections.sam.pages]]
+slug = "gallery"
+menu = "Gallery"
+source = "docs/GALLERY.md"
+title = "Gallery"
+description = "Screenshots of every part of Steam Achievement Manager."
+skip = ["Table of Contents"]
+skip_pictures = ["dark-games", "dark-game"]
+
+[[sections.sam.pages]]
+slug = "troubleshooting"
+menu = "Troubleshooting"
+source = "README.md"
+title = "Troubleshooting"
+description = "Fix common problems with Steam Achievement Manager."
+sections = ["Troubleshooting"]
+fold = true

@@ -1,0 +1,7 @@
+{# The buttons in one row, the main one first, then one line about the version. "first" and "more" are links from the page's own text. #}
+{% macro downloads(release, first="", more="") %}
+{% if release or first %}
+<div class="release"><p class="actions">{{ first|safe }}{% if release %}{% for file in release.files %}<a class="btn second" href="{{ file.url }}">{{ file.label }} <small>{{ file.size }}</small></a>{% endfor %}{% endif %}</p>
+<p class="about">{% if release %}<span>Version {{ release.version }}, released {{ release.date }}.</span> <a href="{{ release.notes }}">What’s new</a>{% endif %} {{ more|safe }}</p></div>
+{% endif %}
+{% endmacro %}

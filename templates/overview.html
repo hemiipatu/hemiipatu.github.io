@@ -1,0 +1,30 @@
+{% extends "section.html" %}
+{% from "keyboard.html" import keyboard %}
+{% from "release.html" import downloads %}
+{% block data %}
+<script type="application/ld+json">{{ about|tojson }}</script>
+{% endblock %}
+{% block field %} over{% endblock %}
+{% block heading %}
+<section class="wrap lead" id="content" aria-labelledby="title" style="--shot:shot-{{ section_name }}">
+<h1 id="title">{{ heading }}</h1>
+{{ body|safe }}
+{{ downloads(section.release, first, more) }}
+{{ picture|safe }}
+{% if keys %}
+<div class="controls">
+<div role="group" aria-label="Layout">{% for id, name in [("shooter", "Shooter"), ("idle", "Idle"), ("sunset", "Sunset"), ("wave", "Rainbow wave")] %}<button type="button" class="pick" data-layout="{{ id }}" aria-pressed="false">{{ name }}</button>{% endfor %}</div>
+<div role="group" aria-label="Paint colour">{% for colour, name in [("#00DCC8", "Teal"), ("#FFFFFF", "White"), ("#FF0000", "Red"), ("#FFAA00", "Amber"), ("#00AAFF", "Blue"), ("#23262C", "Off")] %}<button type="button" class="sw{{ ' off' if name == 'Off' }}" style="--c:{{ colour }}" data-colour="{{ colour }}" aria-label="{{ name }}" aria-pressed="{{ 'true' if name == 'Teal' else 'false' }}"></button>{% endfor %}</div>
+</div>
+{{ keyboard("paint", "Keyboard. Arrow keys move, Space or Enter paints.", "group") }}
+{% endif %}
+</section>
+{% endblock %}
+{% block page %}
+<main class="wrap overview">
+{% if keys %}
+<p class="under">Try a layout, or choose a colour and paint the keys. This is a drawing, so your own keyboard won’t change.</p>
+{% endif %}
+{{ after|safe }}
+</main>
+{% endblock %}
